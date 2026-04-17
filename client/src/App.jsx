@@ -10,6 +10,9 @@ import ProductListing from './pages/ProductListing';
 import AddProduct from './pages/AddProduct';
 import FarmerDashboard from './pages/FarmerDashboard';
 import BuyerDashboard from './pages/BuyerDashboard';
+import Chats from './pages/Chats';
+import About from './pages/About';
+import Research from './pages/Research';
 
 const AppContent = () => {
   const { user, token } = useContext(AuthContext);
@@ -19,18 +22,18 @@ const AppContent = () => {
   const isAuthPage = ['/login', '/signup'].includes(location.pathname);
   
   // Routes that should show the Sidebar
-  const isDashboardPage = ['/farmer-dashboard', '/buyer-dashboard', '/add-product'].includes(location.pathname) || 
+  const isDashboardPage = ['/farmer-dashboard', '/buyer-dashboard', '/add-product', '/chats'].includes(location.pathname) || 
                           (location.pathname === '/products' && token);
 
   return (
-    <div className={`min-h-screen flex ${isDashboardPage ? 'bg-[#F4F7F4]' : 'bg-white'}`}>
+    <div className={`min-h-screen flex flex-col md:flex-row ${isDashboardPage ? 'bg-[#0A0F0D]' : 'bg-white'}`}>
       {isDashboardPage && token && (
         <Sidebar role={user?.role} />
       )}
       
-      <div className="flex-1 flex flex-col min-h-screen relative">
+      <div className="flex-1 flex flex-col min-h-screen min-w-0 w-full relative">
         {!isDashboardPage && !isAuthPage && <Navbar />}
-        <main className={`flex-1 ${isDashboardPage ? 'p-0' : ''}`}>
+        <main className={`flex-1 min-w-0 w-full ${isDashboardPage ? 'p-0' : ''}`}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
@@ -39,14 +42,9 @@ const AppContent = () => {
             <Route path="/add-product" element={<AddProduct />} />
             <Route path="/farmer-dashboard" element={<FarmerDashboard />} />
             <Route path="/buyer-dashboard" element={<BuyerDashboard />} />
-            <Route path="/about" element={
-              <div className="py-20 text-center px-4">
-                <h1 className="text-5xl font-black text-emerald-900 mb-6 tracking-tight">About FarmConnect AI</h1>
-                <p className="text-xl text-emerald-700/60 max-w-2xl mx-auto leading-relaxed">
-                  We are building the future of agriculture by bridging the gap between hardware-bound farmers and the global marketplace using AI-driven price discovery.
-                </p>
-              </div>
-            } />
+            <Route path="/chats" element={<Chats />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/research" element={<Research />} />
           </Routes>
         </main>
       </div>

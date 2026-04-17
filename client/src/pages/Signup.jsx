@@ -11,8 +11,10 @@ const Signup = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const success = await signup(formData.name, formData.email, formData.password, formData.role);
-    if (success) navigate('/');
+    const res = await signup(formData);
+    if (res && res.user) {
+      navigate(res.user.role === 'farmer' ? '/farmer-dashboard' : '/buyer-dashboard');
+    }
   };
 
   return (
@@ -30,7 +32,7 @@ const Signup = () => {
             <Sparkles className="w-3 h-3" /> New Partnership
           </div>
           <h1 className="text-7xl font-black text-gray-900 tracking-tighter italic mb-4 leading-none">Join the <br /> Ecosystem.</h1>
-          <p className="text-gray-400 font-medium">Create your FarmConnect AI identity.</p>
+          <p className="text-gray-400 font-medium">Create your My Farm AI identity.</p>
         </div>
 
         <div className="glass p-10 md:p-16 rounded-[4rem] border-white shadow-2xl relative overflow-hidden group">

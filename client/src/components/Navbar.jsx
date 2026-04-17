@@ -18,24 +18,24 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 py-4 ${isScrolled ? 'pt-2' : 'pt-6'}`}>
-      <div className={`max-w-7xl mx-auto glass rounded-3xl transition-all duration-500 ${isScrolled ? 'px-6 py-3 shadow-2xl shadow-emerald-900/10' : 'px-8 py-5'}`}>
+      <div className={`max-w-7xl mx-auto rounded-3xl transition-all duration-500 ${isScrolled ? 'bg-[#0A0F0D]/80 backdrop-blur-xl border border-emerald-900/40 px-6 py-3 shadow-[0_0_20px_rgba(16,185,129,0.15)]' : 'px-8 py-5'}`}>
         <div className="flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-emerald-700 rounded-2xl flex items-center justify-center text-white font-black group-hover:rotate-12 transition-transform">
-               FC
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-12 h-12 bg-emerald-500/20 rounded-2xl flex items-center justify-center text-emerald-400 border border-emerald-500/30 font-black group-hover:rotate-12 transition-transform shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+               <span className="text-xl">MF</span>
             </div>
             <div>
-              <span className="text-xl font-black text-gray-900 tracking-tighter leading-none block">FarmConnect</span>
-              <span className="text-[10px] font-black uppercase text-emerald-600 tracking-[0.2em] leading-none">AI Product</span>
+              <span className="text-2xl font-black text-white tracking-tighter leading-none block font-outfit drop-shadow-md">My Farm</span>
+              <span className="text-[10px] font-black uppercase text-emerald-400 tracking-[0.2em] leading-none mt-1 block">AI Trading</span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-10">
-            {['Marketplace', 'About', 'Research'].map((item) => (
+            {['Home', 'Marketplace', 'About', 'Research'].map((item) => (
               <Link 
                 key={item}
-                to={item === 'Marketplace' ? '/products' : `/${item.toLowerCase()}`}
+                to={item === 'Home' ? '/' : item === 'Marketplace' ? '/products' : `/${item.toLowerCase()}`}
                 className="text-sm font-black text-gray-400 hover:text-emerald-700 uppercase tracking-widest transition-colors"
               >
                 {item}
@@ -47,16 +47,16 @@ const Navbar = () => {
             {token ? (
               <Link 
                 to={user?.role === 'farmer' ? '/farmer-dashboard' : '/buyer-dashboard'}
-                className="btn-premium-primary px-6 py-3 text-xs"
+                className="bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_15px_rgba(16,185,129,0.3)] px-6 py-3 rounded-full text-xs font-bold transition-all"
               >
                 Dashboard
               </Link>
             ) : (
               <div className="flex items-center gap-4">
-                <Link to="/login" className="text-sm font-black text-gray-400 hover:text-emerald-700 uppercase tracking-widest px-4 py-2">
+                <Link to="/login" className="text-sm font-black text-gray-400 hover:text-emerald-400 uppercase tracking-widest px-4 py-2 transition-colors">
                   Login
                 </Link>
-                <Link to="/signup" className="btn-premium-primary px-8 py-3 text-xs">
+                <Link to="/signup" className="bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_15px_rgba(16,185,129,0.3)] px-8 py-3 rounded-full text-xs font-bold transition-all">
                   Join Now
                 </Link>
               </div>

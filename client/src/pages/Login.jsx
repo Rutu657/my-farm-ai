@@ -11,8 +11,10 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const success = await login(formData.email, formData.password);
-    if (success) navigate('/');
+    const res = await login(formData.email, formData.password);
+    if (res && res.user) {
+      navigate(res.user.role === 'farmer' ? '/farmer-dashboard' : '/buyer-dashboard');
+    }
   };
 
   return (
@@ -30,7 +32,7 @@ const Login = () => {
             <Sparkles className="w-3 h-3" /> Secure Access
           </div>
           <h1 className="text-7xl font-black text-gray-900 tracking-tighter italic mb-4">Welcome Back.</h1>
-          <p className="text-gray-400 font-medium">Entering the FarmConnect AI marketplace.</p>
+          <p className="text-gray-400 font-medium">Entering the My Farm AI marketplace.</p>
         </div>
 
         <div className="glass p-10 md:p-16 rounded-[3rem] border-white shadow-2xl relative overflow-hidden group">
