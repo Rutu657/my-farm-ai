@@ -1,0 +1,14 @@
+# Frontend
+client/node_modules
+client/dist
+client/.env
+client/.env.local
+
+# Backend
+server/node_modules
+server/.env
+
+# Misc
+.DS_Store
+*.log
+.vscode
